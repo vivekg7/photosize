@@ -100,10 +100,10 @@ Checked on 21 December 2026 against the official documents: SSC CHSL 2026 and CG
 notices; UPSC's portal instructions for uploading the photo and signature, and the CDS-I 2027
 notice; IBPS PO/MT-XVI and Clerk CSA-XVI notifications; SBI PO 2026-27 and Junior Associates
 2026-27 advertisements; NEET UG 2026, JEE Main 2027 and CUET UG 2026 information bulletins;
-GATE 2027 (IIT Madras) brochure. RRB (CEN 06/2026 and 09/2026) was read from complete copies
-of the notices, because rrb.indianrailways.gov.in rejects non-browser requests; it is worth
-a look at the official PDF in a browser. SSC and recent RRB forms capture the photo live in
-the browser, so those presets contain only the signature.
+GATE 2027 (IIT Madras) brochure; RRB CEN 06/2026 and 09/2026 with its Corrigendum 1, opened
+in a browser on rrb.indianrailways.gov.in, which refuses scripted downloads. SSC and recent
+RRB forms capture the photo live in the browser, so those presets contain only the
+signature.
 
 Where a notice contradicts itself the preset takes the range that satisfies both readings:
 NEET's bulletin gives the finger impressions as both 10-200 KB and 50-300 KB, and SSC's
