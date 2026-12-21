@@ -82,9 +82,10 @@ by the local paper brightness (a wide box blur from a summed-area table, re-esti
 the ink masked out), which makes the paper uniformly white; then everything above the
 threshold goes white and the ink is stretched to black with soft edges.
 
-**Pixel sizes the notification doesn't give.** NTA (NEET, JEE, CUET) and UPSC publish only
-KB limits. For those presets the app picks a sensible size and allows it to shrink, which
-the portals accept. Sources and the date checked are in each preset.
+**Pixel sizes the notification doesn't give.** NTA (NEET, JEE, CUET) publishes only KB
+limits, UPSC gives none for the photo, and SSC gives centimetres. For those the app picks a
+sensible size (and, where the portal allows, lets it shrink), and the in-app note says the
+size is the app's choice. Sources are in each preset.
 
 **Name and date strip.** The bottom 20% of the frame becomes a white band with the name and
 date. The crop screen shows that band over the photo, so what you frame is what you get.
@@ -95,11 +96,19 @@ same on every Android version.
 
 ## Presets and their sources
 
-Checked on 10 November 2026 against: SSC CGL 2026 notice; IBPS PO/MT-XVI (2026); SBI PO
-2026-27; NEET UG 2026, JEE Main 2027 and CUET UG 2026 information bulletins; GATE 2026
-(IIT Guwahati) site. UPSC and RRB NTPC (CEN 06/2026) come from secondary sources because
-the official sites were unreachable; treat them with more care. SSC and recent RRB forms
-capture the photo live in the browser, so those presets contain only the signature.
+Checked on 21 December 2026 against the official documents: SSC CHSL 2026 and CGL 2026
+notices; UPSC's portal instructions for uploading the photo and signature, and the CDS-I 2027
+notice; IBPS PO/MT-XVI and Clerk CSA-XVI notifications; SBI PO 2026-27 and Junior Associates
+2026-27 advertisements; NEET UG 2026, JEE Main 2027 and CUET UG 2026 information bulletins;
+GATE 2027 (IIT Madras) brochure. RRB (CEN 06/2026 and 09/2026) was read from complete copies
+of the notices, because rrb.indianrailways.gov.in rejects non-browser requests; it is worth
+a look at the official PDF in a browser. SSC and recent RRB forms capture the photo live in
+the browser, so those presets contain only the signature.
+
+Where a notice contradicts itself the preset takes the range that satisfies both readings:
+NEET's bulletin gives the finger impressions as both 10-200 KB and 50-300 KB, and SSC's
+gives the signature as both 6.0 and 4.0 cm wide (6.0 in the main text and the newer
+notices).
 
 To fix or add an exam, edit `presets.json` (same schema as custom presets: `kind` is
 `photo` or `ink`; `minWidth` makes the size flexible; `dpi` and `nameDate` are optional)

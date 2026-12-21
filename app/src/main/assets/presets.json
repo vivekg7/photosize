@@ -4,8 +4,8 @@
     {
       "id": "ssc",
       "name": "SSC (CGL / CHSL / MTS)",
-      "notes": "The photograph is no longer uploaded: it is taken live with the webcam or the mySSC app during the application. Only the signature is uploaded.",
-      "source": "SSC CGL 2026 notice (21-05-2026), paras 9.4-9.6",
+      "notes": "The photograph is no longer uploaded: it is taken live with the webcam or the mySSC app during the application, without cap, mask or spectacles. Only the signature is uploaded.",
+      "source": "SSC CHSL 2026 notice (07-09-2026) and CGL 2026 notice (21-05-2026), paras 9.4-9.6",
       "documents": [
         {
           "id": "signature",
@@ -16,15 +16,15 @@
           "minKb": 10,
           "maxKb": 20,
           "format": "jpeg",
-          "note": "About 6.0 × 2.0 cm. Blurred or tiny signatures are rejected."
+          "note": "About 6.0 × 2.0 cm. SSC gives no pixel size; 300 × 100 px is the app's choice. Blurred or tiny signatures are rejected."
         }
       ]
     },
     {
       "id": "upsc",
       "name": "UPSC (Civil Services and others)",
-      "notes": "A live photo is also captured during the application and must match the uploaded one. The pixel sizes here are the app's choice; UPSC gives only KB limits.",
-      "source": "UPSC online application photo/signature instructions, 2026 cycle (via secondary sources)",
+      "notes": "A live photo is also captured during the application and must match the uploaded one. UPSC sets no pixel size for the photo; 600 × 750 px is the app's choice.",
+      "source": "upsconline.nic.in, Instructions for Uploading the Photo & Signature (2026); CDS-I 2027 notice (02-12-2026)",
       "documents": [
         {
           "id": "photo",
@@ -36,7 +36,7 @@
           "minKb": 20,
           "maxKb": 200,
           "format": "jpeg",
-          "note": "Recent, plain white background, face at least 75% of the frame, both ears visible."
+          "note": "Recent colour photo, plain white background, face at least 75% of the frame, both ears visible."
         },
         {
           "id": "signature",
@@ -48,15 +48,15 @@
           "minKb": 20,
           "maxKb": 100,
           "format": "jpeg",
-          "note": "Sign three times, one below the other, in black ink on white paper, and photograph all three together."
+          "note": "Sign three times, one below the other, in black ink on plain white paper, and photograph all three together. UPSC allows 350-500 px on each side."
         }
       ]
     },
     {
       "id": "ibps",
       "name": "IBPS (PO / Clerk)",
-      "notes": "A live photo is also captured during the application. The clerk notification has used the same sizes as PO in recent cycles.",
-      "source": "IBPS CRP PO/MT-XVI notification (2026), Annexure III",
+      "notes": "A live photo is also captured during the application. The Clerk (CSA-XVI) notification uses the same sizes as PO.",
+      "source": "IBPS CRP PO/MT-XVI notification (2026), Annexure III; CRP CSA-XVI notification (01-08-2026), Annexure IV",
       "documents": [
         {
           "id": "photo",
@@ -111,8 +111,8 @@
     {
       "id": "sbi",
       "name": "SBI (PO / Clerk)",
-      "notes": "A live photo is also captured during the application. Keep a few prints of the same photo for later stages.",
-      "source": "SBI PO advertisement CRPD/PO/2026-27/09 (18-06-2026), Annexure II",
+      "notes": "A live photo is also captured during the application. Clerk (Junior Associates) uses the same sizes. Keep a few prints of the same photo for later stages.",
+      "source": "SBI PO advertisement CRPD/PO/2026-27/09 (18-06-2026) and Junior Associates advertisement CRPD/CR/2026-27/17, Annexure II",
       "documents": [
         {
           "id": "photo",
@@ -160,15 +160,15 @@
           "maxKb": 100,
           "dpi": 200,
           "format": "jpeg",
-          "note": "In English, black ink: \"I (name), (date of birth) hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left-hand thumb impression is of mine.\""
+          "note": "In English, black ink: \"I (name), (date of birth) hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required. The signature, photograph and left-hand thumb impression is of mine.\" Clerk (JA) wording: \"I, (name), Date of Birth (date), hereby declare …\" and it ends \"left thumb impression is of mine\"."
         }
       ]
     },
     {
       "id": "rrb",
       "name": "RRB (NTPC and other CENs)",
-      "notes": "Recent RRB applications take the photo live with the webcam or phone, so only the signature is uploaded. Older CENs asked for a 30-70 KB photo upload; check your CEN.",
-      "source": "RRB NTPC CEN 06/2026 (via secondary sources)",
+      "notes": "Recent RRB applications take the photo live in the form, so only the signature is uploaded. Older CENs also asked for a photo upload; check your CEN.",
+      "source": "RRB CEN 06/2026 (NTPC Graduate) and CEN 09/2026 (Isolated Categories), paras 14.4-14.5.1",
       "documents": [
         {
           "id": "signature",
@@ -181,7 +181,7 @@
           "maxKb": 49,
           "dpi": 200,
           "format": "jpeg",
-          "note": "At least 140 × 60 px, black ink, running hand, not in capitals."
+          "note": "Fits the 35 × 20 mm box; at least 140 × 60 px, scanned at 100 DPI or more. Black ink on white paper, running hand, not in capitals."
         }
       ]
     },
@@ -256,7 +256,7 @@
           "minKb": 10,
           "maxKb": 200,
           "format": "jpeg",
-          "note": "Recent colour photo, face about 80% with ears visible, white background."
+          "note": "Recent colour photo, face 80% of the photo with ears visible, white background."
         },
         {
           "id": "signature",
@@ -305,8 +305,8 @@
     {
       "id": "gate",
       "name": "GATE",
-      "notes": "The organising IIT changes every year; these are the GATE 2026 (IIT Guwahati) rules.",
-      "source": "gate2026.iitg.ac.in, photograph and signature page",
+      "notes": "The organising IIT changes every year; these are the GATE 2027 (IIT Madras) rules. A live photo is also captured at registration.",
+      "source": "GATE 2027 Information Brochure (IIT Madras, revised 17-10-2026), section 6.7; gate2027.iitm.ac.in",
       "documents": [
         {
           "id": "photo",
@@ -318,7 +318,7 @@
           "minKb": 5,
           "maxKb": 600,
           "format": "jpeg",
-          "note": "200 × 260 to 530 × 690 px, face 60-70% of the frame, white background. Spectacles allowed, not sunglasses."
+          "note": "200 × 260 to 530 × 690 px, face 60-70% of the frame, white background, not older than 3 months. Spectacles allowed if there is no glare; no sunglasses or caps."
         },
         {
           "id": "signature",
@@ -337,7 +337,7 @@
     {
       "id": "passport",
       "name": "Passport size (35 × 45 mm)",
-      "notes": "35 × 45 mm at 300 DPI, for printing or for forms that just say \"passport size\". Passport Seva itself photographs you at the Kendra and publishes no upload limits.",
+      "notes": "35 × 45 mm at 300 DPI, for printing or for forms that just say \"passport size\". Passport Seva itself photographs you at the Kendra and publishes no upload limits; only children under 4 bring a printed photo.",
       "documents": [
         {
           "id": "photo",
