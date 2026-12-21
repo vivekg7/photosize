@@ -47,7 +47,8 @@ data class FitResult(
  *    down to the smallest allowed width.
  * 3. At the smallest allowed size, search all the way down to quality 1 before giving up.
  * 4. If the best file is under the minimum (a clean image with little detail), pad it with
- *    JPEG comment segments, which leaves the picture untouched.
+ *    JPEG comment segments, which leaves the picture untouched. Padding lands up to 1 KB above
+ *    the minimum, so a portal that compares with "more than" still accepts it.
  */
 class SizeFitter(
     private val qualityFloor: Int = 40,
@@ -97,11 +98,20 @@ class SizeFitter(
     }
 
     private fun pad(bytes: ByteArray, w: Int, h: Int, q: Int, limits: ByteLimits): FitResult {
-        if (bytes.size >= limits.minBytes) return FitResult(bytes, w, h, q, FitResult.Status.OK)
+        if (limits.minBytes == 0) return FitResult(bytes, w, h, q, FitResult.Status.OK)
+        // Aim a little above the minimum, not exactly at it: a file of exactly 20480 bytes fails
+        // a portal that checks "more than 20 KB" instead of "at least 20 KB".
+        val floor = limits.minBytes + minOf(PAD_MARGIN, (limits.maxBytes - limits.minBytes) / 2)
+        if (bytes.size >= floor) return FitResult(bytes, w, h, q, FitResult.Status.OK)
         // A comment segment is at least 4 bytes, so a shortfall of 1-3 bytes rounds up.
-        val target = maxOf(limits.minBytes, bytes.size + 4)
+        val target = maxOf(floor, bytes.size + 4)
         if (target > limits.maxBytes) return FitResult(bytes, w, h, q, FitResult.Status.OK)
         val padded = JpegMarkers.padTo(bytes, target)
         return FitResult(padded, w, h, q, FitResult.Status.OK, paddedBytes = padded.size - bytes.size)
+    }
+
+    private companion object {
+        /** How far above the minimum a padded file lands, at most. */
+        const val PAD_MARGIN = 1024
     }
 }

@@ -66,7 +66,9 @@ an `ImageEncoder` interface so the whole search is unit-tested on the JVM with a
 **Too-small files are padded.** A clean signature at 140 × 60 px is often 5 KB even at
 the top quality, while IBPS wants at least 10 KB. More quality can't add detail that isn't
 there, so the file is grown with JPEG comment segments, which every decoder skips: the
-picture is byte-for-byte the same and the app says so on screen.
+picture is byte-for-byte the same and the app says so on screen. Padding lands up to 1 KB
+above the minimum rather than exactly on it, because a portal that checks "more than 20 KB"
+rejects a file of exactly 20,480 bytes.
 
 **KB is ambiguous**, so both readings are satisfied: the minimum is taken as KB × 1024 and
 the maximum as KB × 1000. A file inside that window passes a portal using either.

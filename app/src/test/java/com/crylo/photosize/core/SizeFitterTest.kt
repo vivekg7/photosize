@@ -73,15 +73,24 @@ class SizeFitterTest {
         assertEquals(1, r.quality)
     }
 
-    @Test fun `pads a too-small file up to the minimum`() {
+    @Test fun `pads a too-small file to just above the minimum`() {
         val enc = FakeEncoder(bytesPerPixelAtMax = 0.2)
         val limits = ByteLimits.fromKb(10, 20)
         val r = fitter.fit(enc, 140, 60, limits)
         assertEquals(FitResult.Status.OK, r.status)
         assertEquals(95, r.quality)
-        assertEquals(limits.minBytes, r.size)
+        assertEquals(limits.minBytes + 1024, r.size)
         assertTrue(r.paddedBytes > 0)
         assertTrue(segmentMarkers(r.bytes).drop(1).all { it == 0xFE })
+    }
+
+    @Test fun `padding margin shrinks to fit a narrow range`() {
+        val enc = FakeEncoder(bytesPerPixelAtMax = 0.2)
+        val limits = ByteLimits.fromKb(10, 10)
+        val r = fitter.fit(enc, 140, 60, limits)
+        assertEquals(FitResult.Status.OK, r.status)
+        assertTrue(r.size in limits)
+        assertTrue(r.size > limits.minBytes)
     }
 
     @Test fun `byte limits use the stricter KB reading on each side`() {
