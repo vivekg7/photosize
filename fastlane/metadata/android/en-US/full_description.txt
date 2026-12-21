@@ -17,4 +17,6 @@ Features:
 • Shows the final size in KB and pixels before you save
 • Saves to Pictures/PhotoSize, or share straight to another app
 
+Where the sizes come from: each preset follows the exam's official notification or information bulletin, and the app shows that source under the preset. PhotoSize is not affiliated with, or endorsed by, SSC, UPSC, IBPS, SBI, the Railway Recruitment Boards, NTA, the GATE institutes or any government body. Always check the sizes against your own notification before uploading.
+
 Free and open source (MIT).
