@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.crylo.photosize.AppViewModel
 import com.crylo.photosize.R
@@ -62,7 +63,10 @@ fun ResultScreen(vm: AppViewModel, snackbarHost: @Composable () -> Unit, onShare
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(vm.preset?.name.orEmpty() + " · " + doc.label) },
+                // Document first, so a long exam name is what gets cut off.
+                title = {
+                    Text(doc.label + " · " + vm.preset?.name.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                },
                 navigationIcon = {
                     IconButton(onClick = vm::back) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))

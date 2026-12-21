@@ -133,12 +133,15 @@ object ImageIo {
         }
         val lines = listOf(strip.first, strip.second).filter { it.isNotBlank() }
         if (lines.isEmpty()) return out
-        val lineH = stripH / lines.size.toFloat()
+        // Lines are sized as if there were always two, so a date on its own isn't drawn at double
+        // height; the block is centred in the band.
+        val lineH = stripH / 2f
+        val blockTop = photoH + (stripH - lineH * lines.size) / 2
         lines.forEachIndexed { i, line ->
             text.textSize = lineH * 0.78f
             val width = text.measureText(line)
             if (width > w * 0.94f) text.textSize *= w * 0.94f / width
-            val baseline = photoH + lineH * i + lineH / 2 - (text.descent() + text.ascent()) / 2
+            val baseline = blockTop + lineH * i + lineH / 2 - (text.descent() + text.ascent()) / 2
             canvas.drawText(line, w / 2f, baseline, text)
         }
         return out

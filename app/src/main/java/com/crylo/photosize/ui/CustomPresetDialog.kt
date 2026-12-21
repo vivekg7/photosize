@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.crylo.photosize.R
 import com.crylo.photosize.core.DocKind
@@ -69,12 +70,15 @@ fun CustomPresetDialog(onDismiss: () -> Unit, onSave: (Preset) -> Unit) {
                         selected = !ink,
                         onClick = { ink = false },
                         shape = SegmentedButtonDefaults.itemShape(0, 2),
-                    ) { Text(photoLabel) }
+                        // No check mark: it leaves too little room for "Signature" at large font sizes.
+                        icon = {},
+                    ) { Text(photoLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     SegmentedButton(
                         selected = ink,
                         onClick = { ink = true },
                         shape = SegmentedButtonDefaults.itemShape(1, 2),
-                    ) { Text(inkLabel) }
+                        icon = {},
+                    ) { Text(inkLabel, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(width, { width = it }, stringResource(R.string.width_px), Modifier.weight(1f))
