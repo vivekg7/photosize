@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -94,7 +96,10 @@ fun ResultScreen(vm: AppViewModel, snackbarHost: @Composable () -> Unit, onShare
                 rendered?.let { SizeCard(it.fit, doc.minKb, doc.maxKb, doc.widthPx) }
 
                 if (doc.kind == DocKind.INK) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        Modifier.fillMaxWidth().toggleable(vm.clean, role = Role.Switch, onValueChange = vm::updateClean),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.clean_toggle))
                             Text(
@@ -103,7 +108,7 @@ fun ResultScreen(vm: AppViewModel, snackbarHost: @Composable () -> Unit, onShare
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Switch(checked = vm.clean, onCheckedChange = vm::updateClean)
+                        Switch(checked = vm.clean, onCheckedChange = null)
                     }
                     if (vm.clean) {
                         Text(stringResource(R.string.threshold), style = MaterialTheme.typography.bodyMedium)

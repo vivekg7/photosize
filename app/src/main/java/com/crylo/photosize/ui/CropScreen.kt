@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
@@ -41,6 +42,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -175,9 +177,13 @@ fun CropScreen(vm: AppViewModel, snackbarHost: @Composable () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (doc.kind == DocKind.PHOTO) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The whole row toggles, not just the switch: people tap the label.
+                    Row(
+                        Modifier.fillMaxWidth().toggleable(vm.withStrip, role = Role.Switch) { vm.withStrip = it },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(stringResource(R.string.strip_toggle), Modifier.weight(1f))
-                        Switch(checked = vm.withStrip, onCheckedChange = { vm.withStrip = it })
+                        Switch(checked = vm.withStrip, onCheckedChange = null)
                     }
                 }
                 Button(
