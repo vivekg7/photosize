@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -29,6 +30,7 @@ import com.crylo.photosize.ui.CropScreen
 import com.crylo.photosize.ui.HomeScreen
 import com.crylo.photosize.ui.PhotoSizeTheme
 import com.crylo.photosize.ui.ResultScreen
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,11 +55,14 @@ private fun App(vm: AppViewModel = viewModel()) {
         if (ok && uri != null) vm.load(uri)
     }
 
+    // Clearing the message changes this effect's key, which cancels the effect; the snackbar is
+    // therefore shown from a scope that outlives it, or it would vanish before being drawn.
+    val scope = rememberCoroutineScope()
     val pending = vm.message?.let { stringResource(it) }
     LaunchedEffect(pending) {
         if (pending != null) {
             vm.message = null
-            snackbar.showSnackbar(pending)
+            scope.launch { snackbar.showSnackbar(pending) }
         }
     }
 
