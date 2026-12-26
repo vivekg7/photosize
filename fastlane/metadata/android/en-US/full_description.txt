@@ -1,3 +1,5 @@
+Disclaimer: PhotoSize is not a government app. It does not represent, and is not affiliated with or endorsed by, any government entity or exam body, including SSC, UPSC, IBPS, SBI, the Railway Recruitment Boards, NTA, IIT Madras (GATE) or Passport Seva. Always check the sizes against your own notification on the official website before uploading.
+
 PhotoSize resizes and compresses your photo and signature to the exact pixel size and KB range that Indian exam application forms ask for. No ads, no tracking, no account, and no internet permission.
 
 Built-in presets (check them against your notification, specs change):
@@ -17,6 +19,16 @@ Features:
 • Shows the final size in KB and pixels before you save
 • Saves to Pictures/PhotoSize, or share straight to another app
 
-Where the sizes come from: each preset follows the exam's official notification or information bulletin, and the app shows that source under the preset. PhotoSize is not affiliated with, or endorsed by, SSC, UPSC, IBPS, SBI, the Railway Recruitment Boards, NTA, the GATE institutes or any government body. Always check the sizes against your own notification before uploading.
+Official sources: each preset follows the exam's official notification or information bulletin, published on the sites below. The app names the notice under each preset and links to the site.
+• SSC: CGL 2026 and CHSL 2026 notices, https://ssc.gov.in
+• UPSC: photo and signature upload instructions, CDS-I 2027 notice, https://upsc.gov.in
+• IBPS: CRP PO/MT-XVI and CRP CSA-XVI notifications, https://www.ibps.in
+• SBI: PO 2026-27 and Junior Associates 2026-27 advertisements, https://sbi.bank.in/web/careers
+• RRB: CEN 06/2026 and CEN 09/2026, https://rrb.indianrailways.gov.in
+• NEET UG: NEET UG 2026 Information Bulletin, https://neet.nta.nic.in
+• JEE Main: JEE Main 2027 Information Bulletin, https://jeemain.nta.nic.in
+• CUET UG: CUET UG 2026 Information Bulletin, https://cuet.nta.nic.in
+• GATE: GATE 2027 Information Brochure, https://gate2027.iitm.ac.in
+• Passport size: Passport Seva, https://www.passportindia.gov.in
 
 Free and open source (MIT).
