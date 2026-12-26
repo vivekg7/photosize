@@ -22,6 +22,16 @@ class PresetJsonTest {
         }
     }
 
+    @Test fun `every exam preset links its official source`() {
+        // Play requires apps that show government information to link its official source.
+        PresetJson.parse(bundled).filter { it.id != "generic" }.forEach { p ->
+            val url = p.sourceUrl
+            assertTrue("${p.id} has no sourceUrl", url != null)
+            assertTrue("${p.id} sourceUrl must be https: $url", url!!.startsWith("https://"))
+            assertTrue("${p.id} names no source", p.source != null)
+        }
+    }
+
     @Test fun `bundled byte windows are all reachable`() {
         PresetJson.parse(bundled).flatMap { it.documents }.forEach { d ->
             assertTrue("${d.id} window", d.limits.minBytes < d.limits.maxBytes)
@@ -43,6 +53,8 @@ class PresetJsonTest {
             Preset(
                 id = "custom-1",
                 name = "State PSC",
+                source = "Notice 1/2026",
+                sourceUrl = "https://psc.example.gov.in",
                 custom = true,
                 documents = listOf(
                     DocSpec("doc", "Photo", DocKind.PHOTO, 300, 400, 30, 80, minWidthPx = 150, dpi = 300, nameDate = true, note = "n"),

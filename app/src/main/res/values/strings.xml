@@ -1,12 +1,13 @@
 <resources>
     <string name="app_name">PhotoSize</string>
-    <string name="spec_warning">Exam specs change between notifications. Always check the size, KB limits and any extra rules (background, name and date, photo age) against the official notification before you upload.</string>
+    <string name="spec_warning">Exam specs change between notifications. Always check the size, KB limits and any extra rules (background, name and date, photo age) against the official notification before you upload. PhotoSize is not a government app and is not affiliated with any exam body.</string>
     <string name="section_exams">Exams</string>
     <string name="section_custom">Your presets</string>
     <string name="custom_size">Custom size</string>
     <string name="expand">Expand</string>
     <string name="collapse">Collapse</string>
     <string name="source">Source: %1$s</string>
+    <string name="official_site">Official site: %1$s</string>
     <string name="spec_px">%1$d × %2$d px</string>
     <string name="spec_px_range">%1$d × %2$d to %3$d × %4$d px</string>
     <string name="spec_kb">%1$d–%2$d KB</string>

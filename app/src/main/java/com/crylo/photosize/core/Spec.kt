@@ -53,6 +53,8 @@ data class Preset(
     val documents: List<DocSpec>,
     val notes: String? = null,
     val source: String? = null,
+    /** Official site of the body that publishes the source notice, linked under the preset. */
+    val sourceUrl: String? = null,
     val custom: Boolean = false,
 )
 

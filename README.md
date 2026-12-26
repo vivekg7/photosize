@@ -85,7 +85,11 @@ threshold goes white and the ink is stretched to black with soft edges.
 **Pixel sizes the notification doesn't give.** NTA (NEET, JEE, CUET) publishes only KB
 limits, UPSC gives none for the photo, and SSC gives centimetres. For those the app picks a
 sensible size (and, where the portal allows, lets it shrink), and the in-app note says the
-size is the app's choice. Sources are in each preset.
+size is the app's choice. Sources are in each preset: `source` names the notice and
+`sourceUrl` links the official site, shown as a link under the preset. Google Play rejected
+1.0 under its Misleading Claims policy for showing government information without a link to
+its source, so the unit tests require a `sourceUrl` on every exam preset, and the store
+description opens with a disclaimer and lists the same sites.
 
 **Name and date strip.** The bottom 20% of the frame becomes a white band with the name and
 date. The crop screen shows that band over the photo, so what you frame is what you get.
@@ -111,8 +115,9 @@ gives the signature as both 6.0 and 4.0 cm wide (6.0 in the main text and the ne
 notices).
 
 To fix or add an exam, edit `presets.json` (same schema as custom presets: `kind` is
-`photo` or `ink`; `minWidth` makes the size flexible; `dpi` and `nameDate` are optional)
-and run the unit tests, which validate the file.
+`photo` or `ink`; `minWidth` makes the size flexible; `dpi` and `nameDate` are optional;
+an exam also needs `source` and an https `sourceUrl`) and run the unit tests, which validate
+the file.
 
 ## License
 

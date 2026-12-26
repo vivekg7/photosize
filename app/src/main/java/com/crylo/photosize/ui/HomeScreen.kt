@@ -41,8 +41,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.crylo.photosize.AppViewModel
 import com.crylo.photosize.R
@@ -207,7 +209,7 @@ private fun PresetCard(
                     }
                 }
             }
-            if (preset.notes != null || preset.source != null) {
+            if (preset.notes != null || preset.source != null || preset.sourceUrl != null) {
                 HorizontalDivider()
                 Column(Modifier.padding(16.dp)) {
                     preset.notes?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -216,6 +218,20 @@ private fun PresetCard(
                             stringResource(R.string.source, it),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    preset.sourceUrl?.let { url ->
+                        // Opening a link hands it to the browser, so the app itself still
+                        // needs no INTERNET permission.
+                        val uriHandler = LocalUriHandler.current
+                        Text(
+                            stringResource(R.string.official_site, url),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            textDecoration = TextDecoration.Underline,
+                            modifier = Modifier
+                                .padding(top = 4.dp)
+                                .clickable { runCatching { uriHandler.openUri(url) } },
                         )
                     }
                 }

@@ -28,6 +28,7 @@ object PresetJson {
             documents = (0 until docs.length()).map { parseDoc(docs.getJSONObject(it)) },
             notes = o.optStringOrNull("notes"),
             source = o.optStringOrNull("source"),
+            sourceUrl = o.optStringOrNull("sourceUrl"),
             custom = custom,
         )
     }
@@ -82,6 +83,7 @@ object PresetJson {
             .apply {
                 p.notes?.let { put("notes", it) }
                 p.source?.let { put("source", it) }
+                p.sourceUrl?.let { put("sourceUrl", it) }
             }
     }
 

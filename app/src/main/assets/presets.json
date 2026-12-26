@@ -6,6 +6,7 @@
       "name": "SSC (CGL / CHSL / MTS)",
       "notes": "The photograph is no longer uploaded: it is taken live with the webcam or the mySSC app during the application, without cap, mask or spectacles. Only the signature is uploaded.",
       "source": "SSC CHSL 2026 notice (07-09-2026) and CGL 2026 notice (21-05-2026), paras 9.4-9.6",
+      "sourceUrl": "https://ssc.gov.in",
       "documents": [
         {
           "id": "signature",
@@ -25,6 +26,7 @@
       "name": "UPSC (Civil Services and others)",
       "notes": "A live photo is also captured during the application and must match the uploaded one. UPSC sets no pixel size for the photo; 600 × 750 px is the app's choice.",
       "source": "upsconline.nic.in, Instructions for Uploading the Photo & Signature (2026); CDS-I 2027 notice (02-12-2026)",
+      "sourceUrl": "https://upsc.gov.in",
       "documents": [
         {
           "id": "photo",
@@ -57,6 +59,7 @@
       "name": "IBPS (PO / Clerk)",
       "notes": "A live photo is also captured during the application. The Clerk (CSA-XVI) notification uses the same sizes as PO.",
       "source": "IBPS CRP PO/MT-XVI notification (2026), Annexure III; CRP CSA-XVI notification (01-08-2026), Annexure IV",
+      "sourceUrl": "https://www.ibps.in",
       "documents": [
         {
           "id": "photo",
@@ -113,6 +116,7 @@
       "name": "SBI (PO / Clerk)",
       "notes": "A live photo is also captured during the application. Clerk (Junior Associates) uses the same sizes. Keep a few prints of the same photo for later stages.",
       "source": "SBI PO advertisement CRPD/PO/2026-27/09 (18-06-2026) and Junior Associates advertisement CRPD/CR/2026-27/17, Annexure II",
+      "sourceUrl": "https://sbi.bank.in/web/careers",
       "documents": [
         {
           "id": "photo",
@@ -169,6 +173,7 @@
       "name": "RRB (NTPC and other CENs)",
       "notes": "Recent RRB applications take the photo live in the form, so only the signature is uploaded. Older CENs also asked for a photo upload; check your CEN.",
       "source": "RRB CEN 06/2026 (NTPC Graduate) and CEN 09/2026 (Isolated Categories), paras 14.4-14.5.1",
+      "sourceUrl": "https://rrb.indianrailways.gov.in",
       "documents": [
         {
           "id": "signature",
@@ -190,6 +195,7 @@
       "name": "NEET UG",
       "notes": "NTA gives only KB limits; the pixel sizes are the app's choice. A live photo is also captured. The postcard-size photo is only needed as prints, not as an upload.",
       "source": "NEET UG 2026 Information Bulletin (23-02-2026)",
+      "sourceUrl": "https://neet.nta.nic.in",
       "documents": [
         {
           "id": "photo",
@@ -245,6 +251,7 @@
       "name": "JEE Main",
       "notes": "NTA gives only KB limits; the pixel sizes are the app's choice. A live photo is also captured.",
       "source": "JEE Main 2027 Information Bulletin (24-10-2026)",
+      "sourceUrl": "https://jeemain.nta.nic.in",
       "documents": [
         {
           "id": "photo",
@@ -276,6 +283,7 @@
       "name": "CUET UG",
       "notes": "NTA gives only KB limits; the pixel sizes are the app's choice. Note the lower signature limit than NEET and JEE.",
       "source": "CUET UG 2026 Information Bulletin (January 2026)",
+      "sourceUrl": "https://cuet.nta.nic.in",
       "documents": [
         {
           "id": "photo",
@@ -307,6 +315,7 @@
       "name": "GATE",
       "notes": "The organising IIT changes every year; these are the GATE 2027 (IIT Madras) rules. A live photo is also captured at registration.",
       "source": "GATE 2027 Information Brochure (IIT Madras, revised 17-10-2026), section 6.7; gate2027.iitm.ac.in",
+      "sourceUrl": "https://gate2027.iitm.ac.in",
       "documents": [
         {
           "id": "photo",
@@ -351,7 +360,9 @@
           "format": "jpeg",
           "note": "Plain white background, face centred, both ears visible."
         }
-      ]
+      ],
+      "source": "Passport Seva (photograph and biometrics captured at the Kendra)",
+      "sourceUrl": "https://www.passportindia.gov.in"
     },
     {
       "id": "generic",
